@@ -1,0 +1,42 @@
+[
+  {
+    "Id": 1,
+    "UserId": "b15023a1-f0b6-4e3a-895a-ed7f397ca202",
+    "IsActive": false,
+    "ExpiresAt": "2026-05-25T23:41:26.6112333+05:30",
+    "Role": "admin",
+    "CreatedAt": "2026-05-18T23:41:26.6111952+05:30"
+  },
+  {
+    "Id": 2,
+    "UserId": "5b82fca9-2cd1-4791-b672-8c0ca5ac1749",
+    "IsActive": false,
+    "ExpiresAt": "2026-05-25T23:43:22.1601988+05:30",
+    "Role": "customer",
+    "CreatedAt": "2026-05-18T23:43:22.1601974+05:30"
+  },
+  {
+    "Id": 3,
+    "UserId": "b15023a1-f0b6-4e3a-895a-ed7f397ca202",
+    "IsActive": true,
+    "ExpiresAt": "2026-05-25T23:46:01.9878844+05:30",
+    "Role": "admin",
+    "CreatedAt": "2026-05-18T23:46:01.9878833+05:30"
+  },
+  {
+    "Id": 4,
+    "UserId": "5b82fca9-2cd1-4791-b672-8c0ca5ac1749",
+    "IsActive": false,
+    "ExpiresAt": "2026-05-25T23:47:32.7515051+05:30",
+    "Role": "customer",
+    "CreatedAt": "2026-05-18T23:47:32.7514578+05:30"
+  },
+  {
+    "Id": 5,
+    "UserId": "5b82fca9-2cd1-4791-b672-8c0ca5ac1749",
+    "IsActive": false,
+    "ExpiresAt": "2026-05-25T23:53:03.0401562+05:30",
+    "Role": "customer",
+    "CreatedAt": "2026-05-18T23:53:03.0401171+05:30"
+  }
+]

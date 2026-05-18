@@ -1,0 +1,24 @@
+[
+  {
+    "Id": "10e8a699-785a-4fcb-ae9a-4b9eb55d91a3",
+    "ShipmentCode": "SS-626514",
+    "SenderName": "Soumen Samanta",
+    "SenderPhone": "9087654321",
+    "SenderAddress": "Mumbai",
+    "SourceCity": "Mumbai",
+    "ReceiverName": "Bijen",
+    "ReceiverPhone": "6264358790",
+    "ReceiverAddress": "new Town",
+    "DestinationCity": "Kolkata",
+    "WeightKg": 40,
+    "DistanceKm": 2234,
+    "DeliveryType": "express",
+    "EstimatedCost": 2560,
+    "EstimatedDaysMin": 4,
+    "EstimatedDaysMax": 5,
+    "Status": "pending",
+    "CreatedBy": "5b82fca9-2cd1-4791-b672-8c0ca5ac1749",
+    "CreatedAt": "2026-05-18T23:45:12.2053435+05:30",
+    "UpdatedAt": "2026-05-18T23:45:12.2053892+05:30"
+  }
+]
