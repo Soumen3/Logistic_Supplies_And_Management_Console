@@ -1,10 +1,13 @@
 using SwiftShip.Constants;
+using SwiftShip.Data;
 using SwiftShip.DTOs;
+using SwiftShip.Exceptions;
 using SwiftShip.Menus;
 using SwiftShip.Models;
 using SwiftShip.Services;
 using SwiftShip.Utilities;
 using SwiftShip.Utils;
+using SwiftShip.Repositories;
 
 namespace SwiftShip
 {
@@ -16,10 +19,38 @@ namespace SwiftShip
 
             JsonStorageService.LoadAllData();
 
+            ConsoleHelper.PrintLogo();
+            ConsoleHelper.Pause();
+
             bool running = true;
 
             while (running)
             {
+                // Check for an active session (first valid session in memory)
+                var activeSession = InMemoryDatabase.Sessions.FirstOrDefault(s => s.IsActive && s.ExpiresAt > DateTime.Now);
+                if (activeSession != null)
+                {
+                    var user = UserRepository.GetById(activeSession.UserId);
+                    if (user != null)
+                    {
+                        if (user.Role == Roles.Admin)
+                        {
+                            AdminMenu.Show(user);
+                        }
+                        else if (user.Role == Roles.Staff)
+                        {
+                            StaffMenu.Show(user);
+                        }
+                        else
+                        {
+                            CustomerMenu.Show(user);
+                        }
+                        SessionService.Logout(user.Id);
+                        JsonStorageService.SaveAllData();
+                        continue;
+                    }
+                }
+
                 MenuRenderer.RenderMenu(
                     "SwiftShip Logistics System",
                     new List<string>
@@ -39,58 +70,30 @@ namespace SwiftShip
                     switch (choice)
                     {
                         case 1:
-
                             LoginFlow();
-
                             break;
-
                         case 2:
-
                             RegisterFlow();
-
                             break;
-
                         case 3:
-
                             DeveloperBootstrapFlow();
-
                             break;
-
                         case 4:
-
                             RecoveryFlow();
-
                             break;
-
                         case 5:
-
-                            JsonStorageService
-                                .SaveAllData();
-
+                            JsonStorageService.SaveAllData();
                             running = false;
-
-                            Console.WriteLine(
-                                "Exiting application..."
-                            );
-
+                            Console.WriteLine("Exiting application...");
                             break;
-
                         default:
-
-                            NotificationService
-                                .SendErrorNotification(
-                                    "Invalid option selected."
-                                );
-
+                            NotificationService.SendErrorNotification("Invalid option selected.");
                             break;
                     }
                 }
                 catch (Exception ex)
                 {
-                    NotificationService
-                        .SendErrorNotification(
-                            ex.Message
-                        );
+                    NotificationService.SendErrorNotification(ex.Message);
                 }
 
                 ConsoleHelper.Pause();
@@ -99,117 +102,106 @@ namespace SwiftShip
 
         private static void RegisterFlow()
         {
-            ConsoleHelper.PrintHeader(
-                "Customer Registration"
-            );
-
-            RegisterRequest request =
-                new RegisterRequest();
-
-            Console.Write("Full Name: ");
-            request.FullName =
-                Console.ReadLine()!;
-
-            Console.Write("Email: ");
-            request.Email =
-                Console.ReadLine()!;
-
-            Console.Write("Phone: ");
-            request.Phone =
-                Console.ReadLine()!;
-
-            Console.Write("Password: ");
-            request.Password =
-                ConsoleHelper.ReadPassword();
-
-            User? user =
-                AuthService.RegisterCustomer(
-                    request.FullName,
-                    request.Email,
-                    request.Password,
-                    request.Phone
-                );
-
-            if (user != null)
+            try
             {
-                NotificationService
-                    .SendSuccessNotification(
-                        "Registration successful."
+                ConsoleHelper.PrintHeader("Customer Registration");
+
+                Console.Write("Full Name: ");
+                string fullName = Console.ReadLine()!;
+                FieldValidator.ValidateName(fullName);
+
+                Console.Write("Email: ");
+                string email = Console.ReadLine()!;
+                FieldValidator.ValidateEmail(email);
+
+                Console.Write("Phone: ");
+                string phone = Console.ReadLine()!;
+                FieldValidator.ValidatePhone(phone);
+
+                Console.Write("Password: ");
+                string password = ConsoleHelper.ReadPassword();
+                FieldValidator.ValidatePassword(password);
+
+                User? user = AuthService.RegisterCustomer(fullName, email, password, phone);
+
+                if (user != null)
+                {
+                    NotificationService.SendSuccessNotification("Registration successful.");
+                    AuditLogService.Log(
+                        action: "Register",
+                        performedBy: user.Id,
+                        entityType: "User",
+                        entityId: user.Id,
+                        details: "Customer registered"
                     );
-
-                AuditLogService.Log(
-                    action: "Register",
-                    performedBy: user.Id,
-                    entityType: "User",
-                    entityId: user.Id,
-                    details:
-                        "Customer registered"
-                );
-
-                JsonStorageService.SaveAllData();
+                    JsonStorageService.SaveAllData();
+                }
+            }
+            catch (ValidationException ex)
+            {
+                NotificationService.SendErrorNotification(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                NotificationService.SendErrorNotification($"An unexpected error occurred: {ex.Message}");
             }
         }
 
         private static void LoginFlow()
         {
-            ConsoleHelper.PrintHeader(
-                "User Login"
-            );
+            try
+            {
+                ConsoleHelper.PrintHeader("User Login");
 
-            LoginRequest request =
-                new LoginRequest();
+                Console.Write("Email: ");
+                string email = Console.ReadLine()!;
+                FieldValidator.ValidateEmail(email);
 
-            Console.Write("Email: ");
-            request.Email =
-                Console.ReadLine()!;
+                Console.Write("Password: ");
+                string password = ConsoleHelper.ReadPassword();
+                FieldValidator.ValidatePassword(password);
 
-            Console.Write("Password: ");
-            request.Password =
-                ConsoleHelper.ReadPassword();
+                User? user = AuthService.Login(email, password);
 
-            User? user =
-                AuthService.Login(
-                    request.Email,
-                    request.Password
+                if (user == null)
+                {
+                    return;
+                }
+
+                SessionService.CreateSession(user);
+                NotificationService.SendLoginNotification(user);
+
+                AuditLogService.Log(
+                    action: "Login",
+                    performedBy: user.Id,
+                    entityType: "User",
+                    entityId: user.Id,
+                    details: $"User logged in as {user.Role}"
                 );
 
-            if (user == null)
-            {
-                return;
+                JsonStorageService.SaveAllData();
+
+                if (user.Role == Roles.Admin)
+                {
+                    AdminMenu.Show(user);
+                }
+                else if (user.Role == Roles.Staff)
+                {
+                    StaffMenu.Show(user);
+                }
+                else
+                {
+                    CustomerMenu.Show(user);
+                }
             }
-
-            SessionService.CreateSession(user);
-
-            NotificationService
-                .SendLoginNotification(user);
-
-            AuditLogService.Log(
-                action: "Login",
-                performedBy: user.Id,
-                entityType: "User",
-                entityId: user.Id,
-                details:
-                    $"User logged in as {user.Role}"
-            );
-
-            JsonStorageService.SaveAllData();
-
-            if (user.Role == Roles.Admin)
+            catch (ValidationException ex)
             {
-                AdminMenu.Show(user);
+                NotificationService.SendErrorNotification(ex.Message);
             }
-            else if (user.Role == Roles.Staff)
+            catch (Exception ex)
             {
-                StaffMenu.Show(user);
+                NotificationService.SendErrorNotification($"An unexpected error occurred: {ex.Message}");
             }
-            else
-            {
-                CustomerMenu.Show(user);
-            }
-
-            SessionService.Logout(user.Id);
-
-            JsonStorageService.SaveAllData();
         }
 
         private static void DeveloperBootstrapFlow()

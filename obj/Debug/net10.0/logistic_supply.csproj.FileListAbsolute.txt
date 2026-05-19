@@ -12,3 +12,4 @@ C:\Users\SOUMEN\OneDrive\Desktop\logistic_supply\obj\Debug\net10.0\refint\logist
 C:\Users\SOUMEN\OneDrive\Desktop\logistic_supply\obj\Debug\net10.0\logistic_supply.pdb
 C:\Users\SOUMEN\OneDrive\Desktop\logistic_supply\obj\Debug\net10.0\logistic_supply.genruntimeconfig.cache
 C:\Users\SOUMEN\OneDrive\Desktop\logistic_supply\obj\Debug\net10.0\ref\logistic_supply.dll
+C:\Users\SOUMEN\OneDrive\Desktop\logistic_supply\obj\Debug\net10.0\logistic_supply.sourcelink.json

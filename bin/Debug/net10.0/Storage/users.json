@@ -1,23 +1,45 @@
 [
   {
-    "Id": "b15023a1-f0b6-4e3a-895a-ed7f397ca202",
+    "Id": "e5328e08-8eba-46fd-9468-43224ac90cf2",
     "Email": "admin@gmail.com",
     "PasswordHash": "054eff6ef923797ac42d1ea652d4d204fef31a08b449a43c74e58047a0e091e6",
-    "Phone": "9876543210",
+    "Phone": "9876543120",
     "FullName": "Admin Name",
     "Role": "admin",
-    "CreatedAt": "2026-05-18T23:41:09.5452459+05:30",
+    "CreatedAt": "2026-05-19T21:48:45.4874865+05:30",
     "LastLogin": null,
     "RecoveryCodes": []
   },
   {
-    "Id": "5b82fca9-2cd1-4791-b672-8c0ca5ac1749",
+    "Id": "bee57d74-dd74-42de-a102-d6fab55e0e24",
     "Email": "user@gmail.com",
     "PasswordHash": "4fb874b0a4af352061b7ba4af7454e3d299c3baa8ba598b780b4e8584e91e291",
-    "Phone": "9087654321",
+    "Phone": "9876543210",
     "FullName": "User Name",
     "Role": "customer",
-    "CreatedAt": "2026-05-18T23:43:00.7784389+05:30",
+    "CreatedAt": "2026-05-19T21:49:10.0170103+05:30",
+    "LastLogin": null,
+    "RecoveryCodes": []
+  },
+  {
+    "Id": "4f2b93e6-7b24-4f8f-8e5b-1450fc25605e",
+    "Email": "staff@gmail.com",
+    "PasswordHash": "9ca03f6e574fda0a060f9a676818425ccf823ce48cb2bce0a300e3fff4f25827",
+    "Phone": "9087675431",
+    "FullName": "Staff Name",
+    "Role": "staff",
+    "CreatedAt": "2026-05-19T22:26:00.076482+05:30",
+    "LastLogin": null,
+    "RecoveryCodes": []
+  },
+  {
+    "Id": "0715867d-f403-41e7-bde8-3ad150e3ab76",
+    "Email": "user2@gmail.com",
+    "PasswordHash": "4fb874b0a4af352061b7ba4af7454e3d299c3baa8ba598b780b4e8584e91e291",
+    "Phone": "9877674986",
+    "FullName": "New User",
+    "Role": "customer",
+    "CreatedAt": "2026-05-19T22:49:38.3299653+05:30",
     "LastLogin": null,
     "RecoveryCodes": []
   }

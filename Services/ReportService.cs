@@ -1,4 +1,5 @@
 using SwiftShip.Data;
+using SwiftShip.Utilities;
 
 namespace SwiftShip.Services
 {
@@ -6,48 +7,60 @@ namespace SwiftShip.Services
     {
         public static void DisplayShipmentStatusReport()
         {
-            var groupedData =
-                InMemoryDatabase.Shipments
+            var statusCounts = InMemoryDatabase.Shipments
                 .GroupBy(s => s.Status)
-                .Select(g => new
-                {
-                    Status = g.Key,
-                    Count = g.Count()
-                });
+                .ToDictionary(g => g.Key, g => g.Count());
 
-            Console.WriteLine();
+            var totalShipments = InMemoryDatabase.Shipments.Count;
+            var totalRevenue = InMemoryDatabase.Shipments.Sum(s => s.EstimatedCost);
+
             Console.WriteLine("Shipment Status Report");
-            Console.WriteLine("======================");
-
-            foreach (var item in groupedData)
+            TablePrinter.PrintHeader("Metric", "Value");
+            TablePrinter.PrintRow("Total Shipments", totalShipments.ToString());
+            TablePrinter.PrintRow("Total Revenue", $"${totalRevenue:F2}");
+            foreach (var status in statusCounts)
             {
-                Console.WriteLine(
-                    $"{item.Status} : {item.Count}"
-                );
+                TablePrinter.PrintRow($"Shipments {status.Key}", status.Value.ToString());
             }
+            TablePrinter.PrintFooter();
         }
 
         public static void DisplayCityReport()
         {
-            var groupedData =
-                InMemoryDatabase.Shipments
+            var cityCounts = InMemoryDatabase.Shipments
                 .GroupBy(s => s.DestinationCity)
+                .Select(g => new { City = g.Key, Count = g.Count() })
+                .OrderByDescending(x => x.Count);
+
+            Console.WriteLine("\nCity Shipment Report (Top 5)");
+            TablePrinter.PrintHeader("Destination City", "Shipment Count");
+            foreach (var item in cityCounts.Take(5))
+            {
+                TablePrinter.PrintRow(item.City, item.Count.ToString());
+            }
+            TablePrinter.PrintFooter();
+        }
+
+        public static void DisplayUserActivityReport()
+        {
+            var userActivity = InMemoryDatabase.Shipments
+                .GroupBy(s => s.CreatedBy)
                 .Select(g => new
                 {
-                    City = g.Key,
-                    Count = g.Count()
-                });
+                    UserId = g.Key,
+                    ShipmentCount = g.Count(),
+                    TotalValue = g.Sum(s => s.EstimatedCost)
+                })
+                .OrderByDescending(x => x.ShipmentCount);
 
-            Console.WriteLine();
-            Console.WriteLine("City Shipment Report");
-            Console.WriteLine("====================");
-
-            foreach (var item in groupedData)
+            Console.WriteLine("\nUser Activity Report");
+            TablePrinter.PrintHeader("User ID", "Shipments Created", "Total Value");
+            foreach (var user in userActivity)
             {
-                Console.WriteLine(
-                    $"{item.City} : {item.Count}"
-                );
+                var userName = InMemoryDatabase.Users.FirstOrDefault(u => u.Id == user.UserId)?.FullName ?? "Unknown User";
+                TablePrinter.PrintRow(userName, user.ShipmentCount.ToString(), $"${user.TotalValue:F2}");
             }
+            TablePrinter.PrintFooter();
         }
     }
 }

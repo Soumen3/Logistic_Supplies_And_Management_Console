@@ -1,0 +1,15 @@
+C:\Users\SOUMEN\OneDrive\Desktop\logistic_supply\bin\Debug\net8.0\logistic_supply.exe
+C:\Users\SOUMEN\OneDrive\Desktop\logistic_supply\bin\Debug\net8.0\logistic_supply.deps.json
+C:\Users\SOUMEN\OneDrive\Desktop\logistic_supply\bin\Debug\net8.0\logistic_supply.runtimeconfig.json
+C:\Users\SOUMEN\OneDrive\Desktop\logistic_supply\bin\Debug\net8.0\logistic_supply.dll
+C:\Users\SOUMEN\OneDrive\Desktop\logistic_supply\bin\Debug\net8.0\logistic_supply.pdb
+C:\Users\SOUMEN\OneDrive\Desktop\logistic_supply\obj\Debug\net8.0\logistic_supply.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\SOUMEN\OneDrive\Desktop\logistic_supply\obj\Debug\net8.0\logistic_supply.AssemblyInfoInputs.cache
+C:\Users\SOUMEN\OneDrive\Desktop\logistic_supply\obj\Debug\net8.0\logistic_supply.AssemblyInfo.cs
+C:\Users\SOUMEN\OneDrive\Desktop\logistic_supply\obj\Debug\net8.0\logistic_supply.csproj.CoreCompileInputs.cache
+C:\Users\SOUMEN\OneDrive\Desktop\logistic_supply\obj\Debug\net8.0\logistic_supply.sourcelink.json
+C:\Users\SOUMEN\OneDrive\Desktop\logistic_supply\obj\Debug\net8.0\logistic_supply.dll
+C:\Users\SOUMEN\OneDrive\Desktop\logistic_supply\obj\Debug\net8.0\refint\logistic_supply.dll
+C:\Users\SOUMEN\OneDrive\Desktop\logistic_supply\obj\Debug\net8.0\logistic_supply.pdb
+C:\Users\SOUMEN\OneDrive\Desktop\logistic_supply\obj\Debug\net8.0\logistic_supply.genruntimeconfig.cache
+C:\Users\SOUMEN\OneDrive\Desktop\logistic_supply\obj\Debug\net8.0\ref\logistic_supply.dll

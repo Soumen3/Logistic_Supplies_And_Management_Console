@@ -5,20 +5,20 @@ namespace SwiftShip.Utils
     public static class ConsoleHelper
     {
         // ANSI color codes
-        private const string Reset   = "\x1b[0m";
-        private const string Red     = "\x1b[31m";
-        private const string Green   = "\x1b[32m";
-        private const string Yellow  = "\x1b[33m";
-        private const string Blue    = "\x1b[34m";
+        private const string Reset = "\x1b[0m";
+        private const string Red = "\x1b[31m";
+        private const string Green = "\x1b[32m";
+        private const string Yellow = "\x1b[33m";
+        private const string Blue = "\x1b[34m";
         private const string Magenta = "\x1b[35m";
-        private const string Cyan    = "\x1b[36m";
-        private const string White   = "\x1b[37m";
-        private const string Bold    = "\x1b[1m";
+        private const string Cyan = "\x1b[36m";
+        private const string White = "\x1b[37m";
+        private const string Bold = "\x1b[1m";
 
         public static void PrintSuccess(string msg) => Console.WriteLine($"{Green}✔ {msg}{Reset}");
-        public static void PrintError(string msg)   => Console.WriteLine($"{Red}✘ {msg}{Reset}");
+        public static void PrintError(string msg) => Console.WriteLine($"{Red}✘ {msg}{Reset}");
         public static void PrintWarning(string msg) => Console.WriteLine($"{Yellow}⚠ {msg}{Reset}");
-        public static void PrintInfo(string msg)    => Console.WriteLine($"{Cyan}ℹ {msg}{Reset}");
+        public static void PrintInfo(string msg) => Console.WriteLine($"{Cyan}ℹ {msg}{Reset}");
         public static void PrintHighlight(string msg) => Console.WriteLine($"{Bold}{Yellow}{msg}{Reset}");
 
         public static void PrintDivider(char c = '═', int width = 60)
@@ -42,16 +42,16 @@ namespace SwiftShip.Utils
 
         public static void PrintLogo()
         {
-            try { Console.Clear(); } catch (System.IO.IOException) {}
+            try { Console.Clear(); } catch (System.IO.IOException) { }
             Console.WriteLine($"{Bold}{Cyan}");
             Console.WriteLine("  ╔═══════════════════════════════════════════════════════╗");
             Console.WriteLine("  ║   ____          _  __ _   ____  _     _               ║");
             Console.WriteLine("  ║  / ___|_      _(_)/ _| |_/ ___|| |__ (_)_ __          ║");
-            Console.WriteLine("  ║  \\___ \\ \\ /\\ / / | |_| __\\___ \\| '_ \\| | '_ \\        ║");
-            Console.WriteLine("  ║   ___) \\ V  V /| |  _| |_ ___) | | | | | |_) |       ║");
-            Console.WriteLine("  ║  |____/ \\_/\\_/ |_|_|  \\__|____/|_| |_|_| .__/        ║");
-            Console.WriteLine("  ║                                          |_|           ║");
-            Console.WriteLine("  ║          🚚  Logistics & Shipment Console  🚚          ║");
+            Console.WriteLine("  ║  \\___ \\ \\ /\\ / / | |_| __\\___ \\| '_ \\| | '_ \\         ║");
+            Console.WriteLine("  ║   ___) \\ V  V /| |  _| |_ ___) | | | | | |_) |        ║");
+            Console.WriteLine("  ║  |____/ \\_/\\_/ |_|_|  \\__|____/|_| |_|_| .__/         ║");
+            Console.WriteLine("  ║                                          |_|          ║");
+            Console.WriteLine("  ║          🚚  Logistics & Shipment Console  🚚         ║");
             Console.WriteLine("  ╚═══════════════════════════════════════════════════════╝");
             Console.WriteLine($"{Reset}");
         }
@@ -122,39 +122,31 @@ namespace SwiftShip.Utils
 
         public static void PrintStatusTimeline(System.Collections.Generic.List<Models.StatusHistory> history)
         {
-            string[] allStatuses = { "pending", "processing", "in_transit", "delivered" };
             Console.WriteLine();
-            foreach (var status in allStatuses)
+            if (history == null || history.Count == 0)
             {
-                bool reached = history.Exists(h => h.Status == status);
-                bool isCancelled = history.Exists(h => h.Status == "cancelled");
-
-                if (isCancelled && status == "delivered")
-                {
-                    var cancelled = history.Find(h => h.Status == "cancelled")!;
-                    Console.WriteLine($"  {Red}✘  [CANCELLED]{Reset}  {cancelled.Timestamp:dd MMM yyyy HH:mm}");
-                    if (!string.IsNullOrWhiteSpace(cancelled.Notes))
-                        Console.WriteLine($"     {Yellow}↳ {cancelled.Notes}{Reset}");
-                    break;
-                }
-
-                if (reached)
-                {
-                    var entry = history.Find(h => h.Status == status)!;
-                    string label = status.Replace("_", " ").ToUpper();
-                    Console.WriteLine($"  {Green}●──[ {label} ]{Reset}  {entry.Timestamp:dd MMM yyyy HH:mm}");
-                    if (!string.IsNullOrWhiteSpace(entry.Notes))
-                        Console.WriteLine($"     {Yellow}↳ {entry.Notes}{Reset}");
-                }
-                else
-                {
-                    string label = status.Replace("_", " ").ToUpper();
-                    Console.WriteLine($"  {Cyan}○──[ {label} ]{Reset}  (pending)");
-                }
-
-                if (status != "delivered") Console.WriteLine($"  {Cyan}│{Reset}");
+                Console.WriteLine("  No status history available.");
+                return;
             }
-            Console.WriteLine();
+
+            for (int i = 0; i < history.Count; i++)
+            {
+                var entry = history[i];
+                string label = entry.Status.Replace("_", " ").ToUpper();
+                string color = entry.Status == "cancelled" ? Red : Green;
+                string icon = entry.Status == "cancelled" ? "✘" : "●";
+
+                Console.WriteLine($"  {color}{icon}──[ {label} ]{Reset}  {entry.Timestamp:dd MMM yyyy HH:mm}");
+                if (!string.IsNullOrWhiteSpace(entry.Notes))
+                {
+                    Console.WriteLine($"     {Yellow}↳ {entry.Notes}{Reset}");
+                }
+
+                if (i < history.Count - 1)
+                {
+                    Console.WriteLine($"  {White}│{Reset}");
+                }
+            }
         }
     }
 }

@@ -9,19 +9,23 @@ namespace SwiftShip.Services
             string destinationCity
         )
         {
-            if (!CityCoordinates.Cities.ContainsKey(sourceCity))
+
+            // Normalize input to match dictionary keys (assume keys are Title Case)
+            string normSource = System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(sourceCity.Trim().ToLower());
+            string normDest = System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(destinationCity.Trim().ToLower());
+
+            if (!CityCoordinates.Cities.ContainsKey(normSource))
             {
                 throw new Exception("Source city not supported.");
             }
 
-            if (!CityCoordinates.Cities.ContainsKey(destinationCity))
+            if (!CityCoordinates.Cities.ContainsKey(normDest))
             {
                 throw new Exception("Destination city not supported.");
             }
 
-            var source = CityCoordinates.Cities[sourceCity];
-
-            var destination = CityCoordinates.Cities[destinationCity];
+            var source = CityCoordinates.Cities[normSource];
+            var destination = CityCoordinates.Cities[normDest];
 
             double lat1 = DegreesToRadians(source.Lat);
 

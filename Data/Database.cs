@@ -11,5 +11,13 @@ namespace SwiftShip.Data
         public static List<Session> Sessions = new();
 
         public static List<StatusHistory> StatusHistories = new();
+
+        public static void ClearAll()
+        {
+            Users.Clear();
+            Shipments.Clear();
+            Sessions.Clear();
+            StatusHistories.Clear();
+        }
     }
 }

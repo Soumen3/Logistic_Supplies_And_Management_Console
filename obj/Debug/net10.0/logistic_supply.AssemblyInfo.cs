@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("logistic_supply")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e8802598dc7da6a6681164e96d2498bd1b0289c9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+aa8ce9b68ea4f8c356535b04c83a013a25cdcb88")]
 [assembly: System.Reflection.AssemblyProductAttribute("logistic_supply")]
 [assembly: System.Reflection.AssemblyTitleAttribute("logistic_supply")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

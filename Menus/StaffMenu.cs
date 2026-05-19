@@ -70,51 +70,30 @@ namespace SwiftShip.Menus
 
         private static void ViewAllShipments()
         {
-            var shipments =
-                ShipmentService.GetAllShipments();
-
+            ConsoleHelper.PrintHeader("All Shipments");
+            var shipments = ShipmentService.GetAllShipments();
+            SwiftShip.UI.ShipmentUI.PrintShipmentTableHeader();
             foreach (var shipment in shipments)
             {
-                Console.WriteLine(
-                    $"{shipment.ShipmentCode} | " +
-                    $"{shipment.Status} | " +
-                    $"₹{shipment.EstimatedCost}"
-                );
+                SwiftShip.UI.ShipmentUI.PrintShipmentRow(shipment);
             }
-
             ConsoleHelper.Pause();
         }
 
         private static void TrackShipment()
         {
+            ConsoleHelper.PrintHeader("Track Shipment");
             Console.Write("Shipment Code: ");
-
             string code = Console.ReadLine()!;
-
-            var shipment =
-                ShipmentService.TrackShipment(code);
-
+            var shipment = ShipmentService.TrackShipment(code);
             if (shipment == null)
             {
-                ConsoleHelper.PrintError(
-                    "Shipment not found."
-                );
+                ConsoleHelper.PrintError("Shipment not found.");
             }
             else
             {
-                Console.WriteLine(
-                    $"Status : {shipment.Status}"
-                );
-
-                Console.WriteLine(
-                    $"From : {shipment.SourceCity}"
-                );
-
-                Console.WriteLine(
-                    $"To : {shipment.DestinationCity}"
-                );
+                SwiftShip.UI.ShipmentUI.PrintShipmentDetail(shipment);
             }
-
             ConsoleHelper.Pause();
         }
 
@@ -122,20 +101,21 @@ namespace SwiftShip.Menus
             User staffUser
         )
         {
+            ConsoleHelper.PrintHeader("Update Shipment Status");
             Console.Write("Shipment Code: ");
 
             string shipmentCode =
-                Console.ReadLine()!;
+                Console.ReadLine()!.Trim();
 
             Console.Write("New Status: ");
 
             string status =
-                Console.ReadLine()!;
+                Console.ReadLine()!.Trim();
 
             Console.Write("Notes: ");
 
             string notes =
-                Console.ReadLine()!;
+                Console.ReadLine()!.Trim();
 
             StatusUpdateService
                 .UpdateShipmentStatus(

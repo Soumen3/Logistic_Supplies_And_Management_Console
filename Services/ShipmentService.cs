@@ -26,12 +26,9 @@ namespace SwiftShip.Services
                 destinationCity
             );
 
-            PriceEstimate estimate =
-                PricingService.CalculateEstimate(
-                    distance,
-                    weightKg,
-                    deliveryType
-                );
+            ShippingEstimate estimate =
+                ShippingCalculator.Calculate(distance, Convert.ToSingle(weightKg), deliveryType);
+
 
             Shipment shipment = new Shipment
             {
@@ -62,11 +59,11 @@ namespace SwiftShip.Services
 
                 DeliveryType = deliveryType,
 
-                EstimatedCost = (float)estimate.TotalCost,
+                EstimatedCost = (float)estimate.Cost,
 
-                EstimatedDaysMin = Math.Max(1, estimate.EstimatedDays - (deliveryType.Equals("express", StringComparison.OrdinalIgnoreCase) ? 1 : 2)),
+                EstimatedDaysMin = Math.Max(1, estimate.EstimatedDaysMin - (deliveryType.Equals("express", StringComparison.OrdinalIgnoreCase) ? 1 : 2)),
 
-                EstimatedDaysMax = estimate.EstimatedDays,
+                EstimatedDaysMax = estimate.EstimatedDaysMax,
 
                 Status = ShipmentStatus.Pending,
 
@@ -78,6 +75,9 @@ namespace SwiftShip.Services
             };
 
             InMemoryDatabase.Shipments.Add(shipment);
+            JsonStorageService.SaveShipments();
+
+            StatusUpdateService.UpdateShipmentStatus(shipment.ShipmentCode, ShipmentStatus.Pending, createdBy, "Shipment created successfully.");
 
             return shipment;
         }
